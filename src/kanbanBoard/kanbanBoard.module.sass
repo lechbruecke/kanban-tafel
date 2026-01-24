@@ -1,0 +1,235 @@
+.kanban
+  background-color: #0079BF
+  min-height: 100vh
+  padding: 20px
+  display: flex
+  gap: 20px
+  font-family: Arial, sans-serif
+    // Центрирование на больших экранах
+  justify-content: center
+  
+  // Медиа-запрос для планшетов
+  @media (max-width: 1024px)
+    padding: 15px
+    gap: 15px
+    flex-wrap: wrap
+  
+  // Медиа-запрос для мобильных устройств
+  @media (max-width: 768px)
+    overflow-x: auto
+    padding: 10px
+    gap: 10px
+    justify-content: center
+    
+    // Стилизация скроллбара
+    scrollbar-width: thin
+    scrollbar-color: rgba(255, 255, 255, 0.5) transparent
+
+  & > div
+    background-color: #EBECF0
+    border-radius: 8px
+    padding: 12px
+    width: 280px
+    min-height: 400px
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1)
+    
+    // Для планшетов
+    @media (max-width: 1024px)
+      width: 250px
+      min-height: 350px
+      padding: 10px
+    
+    // Для мобильных устройств
+    @media (max-width: 768px)
+      min-width: 280px
+      width: 280px
+      flex-shrink: 0
+      min-height: 380px
+      padding: 8px
+    
+    // Для очень маленьких экранов
+    @media (max-width: 480px)
+      min-width: 260px
+      width: 260px
+      min-height: 360px
+  & > div:first-child
+    font-weight: bold
+    font-size: 16px
+    color: #172B4D
+    @media (max-width: 768px)
+      font-size: 15px
+      margin-bottom: 12px
+    
+    @media (max-width: 480px)
+      font-size: 14px
+
+.columnContent
+  display: flex
+  flex-direction: column
+  gap: 8px
+
+.taskInput
+  display: flex
+  flex-direction: column
+  gap: 8px
+  margin-bottom: 12px
+
+input
+  padding: 8px 12px
+  border: none
+  border-radius: 4px
+  font-size: 14px
+  width: 100%
+  box-sizing: border-box
+
+  &:focus
+    outline: 2px solid #0079BF
+    outline-offset: 1px
+  
+  @media (max-width: 768px)
+    padding: 6px 10px
+    font-size: 13px
+  
+  @media (max-width: 480px)
+    padding: 5px 8px
+    font-size: 12px
+.addButton
+  background-color: #0079BF
+  color: white
+  border: none
+  border-radius: 4px
+  padding: 8px 12px
+  cursor: pointer
+  font-size: 14px
+  transition: background-color 0.2s
+
+  &:hover
+    background-color: #026aa7
+
+  &:disabled
+    background-color: #ccc
+    cursor: not-allowed
+
+.selectWrapper
+  position: relative
+  width: 100%
+  margin-bottom: 12px
+
+  &::after
+    content: ''
+    position: absolute
+    right: 12px
+    top: 50%
+    transform: translateY(-50%)
+    width: 0
+    height: 0
+    border-left: 5px solid transparent
+    border-right: 5px solid transparent
+    border-top: 5px solid #555
+    pointer-events: none
+
+.customSelect
+  width: 100%
+  padding: 8px 12px
+  padding-right: 32px
+  border: none
+  border-radius: 4px
+  font-size: 14px
+  background-color: white
+  cursor: pointer
+  appearance: none
+  transition: all 0.2s ease
+
+  &:hover
+    background-color: #f8f9fa
+
+  &:focus
+    outline: 2px solid #0079BF
+    outline-offset: 1px
+    box-shadow: 0 0 0 3px rgba(0, 121, 191, 0.1)
+
+  &:disabled
+    background-color: #f5f5f5
+    color: #999
+    cursor: not-allowed
+  @media (max-width: 768px)
+    padding: 6px 10px
+    padding-right: 28px
+    font-size: 13px
+  
+  @media (max-width: 480px)
+    padding: 5px 8px
+    padding-right: 24px
+    font-size: 12px
+  option
+    padding: 8px 12px
+    background-color: white
+
+    &:hover
+      background-color: #F4F5F7
+
+    &:checked
+      background-color: #0079BF
+      color: white
+
+.taskList
+  list-style: none
+  padding: 0
+  margin: 0
+  display: flex
+  flex-direction: column
+  gap: 8px
+  width: 100%
+
+.taskCard
+  background-color: white
+  padding: 12px
+  border-radius: 4px
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1)
+  cursor: pointer
+  transition: all 0.2s
+  font-size: 14px
+  line-height: 1.4
+  word-wrap: break-word
+  border: none
+  text-align: left
+  width: 100%
+  font-family: inherit
+  display: block
+  margin: 0
+
+  &:hover
+    background-color: #F4F5F7
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15)
+
+  &:active
+    transform: translateY(1px)
+  @media (max-width: 768px)
+    padding: 10px
+    font-size: 13px
+  
+  @media (max-width: 480px)
+    padding: 8px
+    font-size: 12px
+.emptyState
+  color: #6B778C
+  font-style: italic
+  text-align: center
+  padding: 20px
+  font-size: 14px
+  background: none
+  border: none
+  cursor: default
+  width: 100%
+  display: block
+
+  &:hover
+    background: none
+    box-shadow: none
+  @media (max-width: 768px)
+    padding: 15px
+    font-size: 13px
+  
+  @media (max-width: 480px)
+    padding: 10px
+    font-size: 12px
